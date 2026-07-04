@@ -1,0 +1,36 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="navbar">
+    <div><b>Freelance Marketplace</b></div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/gigs">Browse Gigs</a>
+        <a href="/create_gig">Create Gig</a>
+        <a href="/views">Explore Views</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Offer Your Services 💼</h2>
+        <hr>
+
+        <form method="POST">
+
+            <label>Name:</label><br>
+            <input type="text" name="name" required><br><br>
+
+            <label>Email:</label><br>
+            <input type="email" name="email" required><br><br>
+
+            <label>Skills (comma separated):</label><br>
+            <input type="text" name="skills" placeholder="e.g. Design, Python, Writing" required><br><br>
+
+            <button class="button" type="submit">Submit</button>
+
+        </form>
+
+    </div>
+
+</div>

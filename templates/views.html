@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Views Explorer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div><b>Freelance Marketplace</b></div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/gigs">Browse Gigs</a>
+        <a href="/create_gig">Create Gig</a>
+        <a href="/offer_service">Offer Services</a>
+        <a href="/views" class="active">Views</a>
+        <a href="/dashboard">Dashboard</a>
+    </div>
+</div>
+
+<!-- Main Container -->
+<div class="container">
+
+    <!-- View Selection -->
+    <div class="card">
+        <h2>Database Views 📊</h2>
+        <hr>
+
+        <form method="POST">
+
+            <label>Select View:</label><br>
+
+            <select name="view_name">
+                {% for v in views %}
+                    <option value="{{ v }}"
+                        {% if v == selected_view %} selected {% endif %}>
+                        {{ v }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <br><br>
+
+            <button class="button" type="submit">Fetch Data</button>
+
+        </form>
+    </div>
+
+    <!-- Results Table -->
+    {% if data %}
+    <div class="card">
+
+        <h3>{{ selected_view }}</h3>
+        <hr>
+
+        <table style="width:100%;">
+            <tr>
+                {% for col in columns %}
+                    <th>{{ col }}</th>
+                {% endfor %}
+            </tr>
+
+            {% for row in data %}
+            <tr>
+                {% for item in row %}
+                    <td>{{ item }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </table>
+
+    </div>
+    {% endif %}
+
+    <!-- Empty State -->
+    {% if selected_view and not data %}
+    <div class="card">
+        <p>No data found for this view.</p>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

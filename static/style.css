@@ -1,0 +1,135 @@
+
+:root {
+    --bg-dark: #0B1F3B;         /* Very dark navy for page base background */
+    --card-bg: #123A63;         /* Lighter blue-navy for glass cards */
+    --accent-gold: #F6C445;     /* Vibrant yellow-gold for buttons, stars, badges */
+    --accent-gold-hover: #e0b038;
+    --text-cream: #FFF2C6;      /* Off-white/cream for headlines and critical text */
+    --text-muted: #2F5F8F;      /* Slate blue for descriptive text and borders */
+    
+    --glass-border: rgba(47, 95, 143, 0.4);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--bg-dark);
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   2. Layout & Navigation Bar
+   ========================================================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: rgba(11, 31, 59, 0.8); /* Solid blending with your brand navy */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+/* Fixes the "Freelance Marketplace" heading appearance */
+.navbar .brand {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--text-cream);
+}
+
+/* The wrapper container for your links */
+.nav-links {
+    display: flex;
+    gap: 12px; /* Smooth spacing between each individual link */
+    align-items: center;
+}
+
+/* Fixes the boring blue underlines on nav links */
+.nav-links a {
+    color: #ffffff; /* Clean white text */
+    text-decoration: none; /* Removes the ugly default browser underline */
+    font-size: 15px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: var(--transition-smooth);
+}
+
+/* Smooth color transition when hovering over structural links */
+.nav-links a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--accent-gold);
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+/* ==========================================================================
+   3. Cards & UI Components
+   ========================================================================== */
+.card {
+    background: rgba(18, 58, 99, 0.55); /* Uses your secondary blue #123A63 with alpha transparency */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    transition: var(--transition-smooth);
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-gold); /* Card glows Gold on hover! */
+    box-shadow: 0 15px 35px rgba(246, 196, 69, 0.15);
+}
+
+/* High-contrast CTA Button using your Accent Gold */
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent-gold);
+    color: #0B1F3B; /* Dark text on bright yellow makes it incredibly easy to read */
+    padding: 12px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    box-shadow: 0 4px 14px rgba(246, 196, 69, 0.3);
+}
+
+.button:hover {
+    background: var(--accent-gold-hover);
+    transform: translateY(-1px);
+}
+
+/* Headings pop beautifully with your soft cream color */
+h1, h2, h3 {
+    color: var(--text-cream);
+    font-weight: 700;
+}
+
+/* Clean up standard select fields and tables */
+select, input, textarea {
+    background: rgba(11, 31, 59, 0.6);
+    border: 1px solid var(--glass-border);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
